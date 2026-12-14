@@ -50,6 +50,22 @@ if [ -f $existingOTAjson ]; then
     KERNEL=$(extract_field "kernel")
 fi
 
+# Hardcoded maintainer/oem/device and SourceForge project for unofficial builds
+if [ -z "$MAINTAINER" ]; then
+    MAINTAINER="Foxxesky"
+fi
+if [ -z "$OEM" ]; then
+    OEM="POCO"
+fi
+if [ -z "$DEVICE" ]; then
+    DEVICE="$1"
+fi
+if [ -z "$BUILDTYPE" ]; then
+    BUILDTYPE="weekly"
+fi
+SF_PROJECT="foxlabs-ota"
+SF_DIR="crDroid"
+
 # Generate JSON fields
 FILENAME=$3
 VERSION=$(echo "$3" | cut -d'-' -f5 | sed 's/v//')
@@ -74,7 +90,7 @@ cat <<EOF >$output
             "oem": "${OEM:-}",
             "device": "${DEVICE:-}",
             "filename": "$FILENAME",
-            "download": "https://sourceforge.net/projects/crdroid/files/$1/$V_MAX.x/$3/download",
+            "download": "https://sourceforge.net/projects/${SF_PROJECT}/files/${SF_DIR}/$1/$3/download",
             "timestamp": $TIMESTAMP,
             "md5": "$MD5",
             "sha256": "$SHA256",
